@@ -25,4 +25,21 @@ describe("trees table", () => {
 		expect(data).toBeDefined();
 		expect(data?.id).toBe("00008100:0021bf08");
 	});
+
+	it("should not allow anon to update baumpate", async () => {
+		const { data: updated } = await supabaseAnonClient
+			.from("trees")
+			.update({ baumpate: true })
+			.eq("id", "00008100:0021bf08")
+			.select("id");
+		expect(updated ?? []).toHaveLength(0);
+
+		const { data, error } = await supabaseAnonClient
+			.from("trees")
+			.select("baumpate")
+			.eq("id", "00008100:0021bf08")
+			.single();
+		expect(error).toBeNull();
+		expect(data?.baumpate).toBe(false);
+	});
 });

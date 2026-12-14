@@ -230,6 +230,7 @@ export type Database = {
 					art_bot: string | null;
 					art_dtsch: string | null;
 					baumhoehe: string | null;
+					baumpate: boolean;
 					bezirk: string | null;
 					caretaker: string | null;
 					eigentuemer: string | null;
@@ -259,6 +260,7 @@ export type Database = {
 					art_bot?: string | null;
 					art_dtsch?: string | null;
 					baumhoehe?: string | null;
+					baumpate?: boolean;
 					bezirk?: string | null;
 					caretaker?: string | null;
 					eigentuemer?: string | null;
@@ -287,6 +289,7 @@ export type Database = {
 					art_bot?: string | null;
 					art_dtsch?: string | null;
 					baumhoehe?: string | null;
+					baumpate?: boolean;
 					bezirk?: string | null;
 					caretaker?: string | null;
 					eigentuemer?: string | null;
