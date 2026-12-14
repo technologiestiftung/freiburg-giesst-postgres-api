@@ -8,7 +8,7 @@
 		"lint": "eslint \"**/*.ts\"",
 		"format": "prettier \"**/*.ts\" --write",
 		"dev:supabase:functions": "supabase functions serve --no-verify-jwt --env-file supabase/.env",
-		"supabase:types:local": "supabase gen types --local > src/database.ts"
+		"supabase:types:local": "supabase gen types > src/database.ts"
 	},
 	"engines": {
 		"node": ">=20"
