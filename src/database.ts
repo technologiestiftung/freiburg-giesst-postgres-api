@@ -125,15 +125,20 @@ export type Database = {
 			};
 			profiles: {
 				Row: {
+					account_type: Database["public"]["Enums"]["account_type_enum"] | null;
 					id: string;
 					username: string | null;
 				};
 				ComputedFields: never;
 				Insert: {
+					account_type?:
+						Database["public"]["Enums"]["account_type_enum"] | null;
 					id: string;
 					username?: string | null;
 				};
 				Update: {
+					account_type?:
+						Database["public"]["Enums"]["account_type_enum"] | null;
 					id?: string;
 					username?: string | null;
 				};
@@ -517,7 +522,7 @@ export type Database = {
 			};
 		};
 		Enums: {
-			[_ in never]: never;
+			account_type_enum: "private" | "group" | "company";
 		};
 		CompositeTypes: {
 			[_ in never]: never;
@@ -1345,7 +1350,9 @@ export const Constants = {
 		Enums: {},
 	},
 	public: {
-		Enums: {},
+		Enums: {
+			account_type_enum: ["private", "group", "company"],
+		},
 	},
 	storage: {
 		Enums: {
